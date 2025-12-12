@@ -3,25 +3,136 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ============================================
+   * FONDOS - Tech & Clean
+   * ============================================ */
+  --color-background: #F1F5F9;
+  /* Slate-100 - Fondo general limpio, tech */
+  --color-surface: #FFFFFF;
+  /* Blanco puro - Cards */
+  --color-surface-elevated: #F8FAFC;
+  /* Slate-50 - Elevación sutil */
+  --color-surface-muted: #E2E8F0;
+  /* Slate-200 - Superficies secundarias */
+
+  /* ============================================
+   * TEXTO - Legibilidad y Contraste
+   * ============================================ */
+  --color-primary: #0F172A;
+  /* Slate-900 - Azul profundo casi negro */
+  --color-secondary: #475569;
+  /* Slate-600 - Gris azulado profesional */
+  --color-muted: #64748B;
+  /* Slate-500 - Texto muted */
+  --color-muted-foreground: #94A3B8;
+  /* Slate-400 - Texto muy muted */
+
+  /* ============================================
+   * ACENTOS - Inspirado en la flecha dorada
+   * ============================================ */
+  --color-accent: #D97706;
+  /* Amber-600 - Dorado/Amarillo serio */
+  --color-accent-hover: #B45309;
+  /* Amber-700 - Hover */
+  --color-accent-light: #FEF3C7;
+  /* Amber-100 - Fondos de acento */
+  --color-highlight: #F0F9FF;
+  /* Sky-50 - Highlight azulado suave */
+
+  /* ============================================
+   * CTA (Call to Action) - Azul Corporativo
+   * ============================================ */
+  --color-cta: #0F172A;
+  /* Slate-900 - Botón sólido, fuerte */
+  --color-cta-hover: #1E293B;
+  /* Slate-800 - Hover */
+  --color-cta-foreground: #FFFFFF;
+  /* Texto blanco */
+
+  /* ============================================
+   * BORDES - Sutiles y Metálicos
+   * ============================================ */
+  --color-border: #CBD5E1;
+  /* Slate-300 - Borde estándar */
+  --color-border-subtle: #E2E8F0;
+  /* Slate-200 - Borde sutil */
+
+  /* ============================================
+   * ESTADOS
+   * ============================================ */
+  --color-success: #059669;
+  /* Emerald-600 */
+  --color-success-light: #D1FAE5;
+  /* Emerald-100 */
+
+  /* ============================================
+   * RADIOS - Modernos (más redondeados)
+   * ============================================ */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  /* ============================================
+   * SOMBRAS - Suaves y difusas (SaaS style)
+   * ============================================ */
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.1), 0 2px 4px -2px rgb(15 23 42 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.1), 0 4px 6px -4px rgb(15 23 42 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(15 23 42 / 0.1), 0 8px 10px -6px rgb(15 23 42 / 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+ * ESTILOS BASE
+ * ============================================ */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Selección de texto */
+::selection {
+  background-color: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+/* Focus visible para accesibilidad */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ============================================
+ * UTILIDADES PERSONALIZADAS
+ * ============================================ */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

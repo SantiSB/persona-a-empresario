@@ -1,0 +1,11 @@
+export { HeroSection } from "./HeroSection";
+export { ForWhoSection } from "./ForWhoSection";
+export { PainSection } from "./PainSection";
+export { BenefitsSection } from "./BenefitsSection";
+export { ChaptersSection } from "./ChaptersSection";
+export { BonusesSection } from "./BonusesSection";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { OfferSection } from "./OfferSection";
+export { FaqSection } from "./FaqSection";
+export { FooterSection } from "./FooterSection";
+export { AuthorSection } from "./AuthorSection";
